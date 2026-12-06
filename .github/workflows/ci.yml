@@ -9,6 +9,10 @@ jobs:
 
   automerge:
     uses: ./.github/workflows/automerge.yml
+    permissions:
+      pull-requests: write
+      contents: write
+
     needs:
       - test
     secrets:
