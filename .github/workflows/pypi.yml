@@ -45,7 +45,7 @@ jobs:
         echo "version=$APP_VERSION" >> $GITHUB_OUTPUT
 
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ env.DEFAULT_PYTHON }}
 
