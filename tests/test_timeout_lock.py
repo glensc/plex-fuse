@@ -1,14 +1,9 @@
 from threading import Event, Thread
 from time import monotonic, sleep
 
-import pytest
-
 from plexfuse.TimeoutLock import TimeoutLock
 
 
-@pytest.mark.skip(
-    reason="fails until a nested acquire timeout releases the lock"
-)
 def test_timeout_lock():
     lock = TimeoutLock()
     with lock:
@@ -36,9 +31,6 @@ def test_timeout_lock():
     lock.release()
 
 
-@pytest.mark.skip(
-    reason="fails until a timed-out waiter stops blocking the holder"
-)
 def test_waiter_does_not_delay_holder():
     lock = TimeoutLock(5)
     holding = Event()
@@ -83,9 +75,6 @@ def test_waiter_does_not_delay_holder():
     lock.release()
 
 
-@pytest.mark.skip(
-    reason="fails until a timed-out waiter stops leaking the lock"
-)
 def test_waiter_timeout_does_not_leak_lock():
     lock = TimeoutLock(0.1)
     holding = Event()
