@@ -4,15 +4,20 @@ Plex FUSE filesystem (`plexfuse`): mounts a Plex Media Server as a read-only FUS
 
 ## Setup
 
-- Use Python 3.11 (CI and `Pipfile` pin 3.11; `pyproject.toml` allows 3.11+).
-- Runtime dependencies are pinned exactly in `Pipfile`, not in `pyproject.toml` (which only sets ranges). Install with `pipenv install` (CI uses `pipenv install --deploy`).
-- Install the checkout as editable before running the module or console script: `pipenv run python -m pip install -e .`
+- Use Python 3.11 (`pyproject.toml` allows 3.11+; CI uses 3.11).
+- Create a standard venv and install the checkout as editable:
+  ```sh
+  python3.11 -m venv .venv
+  source .venv/bin/activate
+  python -m pip install -e .
+  ```
+  Activate the venv in each new shell before running the commands below.
 - `fuse-python` needs system FUSE headers (`libfuse-dev`); `Dockerfile.debian` shows how its wheel is built. macOS needs macFUSE or fuse-t.
-- `.envrc` creates a Python 3.11 direnv venv; run `direnv allow` if direnv is available.
+- `Pipfile`, `Pipfile.lock`, and `.envrc` are developer conveniences; CI installs from `Pipfile` with Pipenv, but agents should use the venv workflow.
 
 ## Commands
 
-- Run from a checkout: `pipenv run python -m plexfuse <mountpoint> -f` (foreground; requires the editable install or `PYTHONPATH=src`).
+- Run from a checkout: `python -m plexfuse <mountpoint> -f` (foreground; the editable install makes `src/` importable).
 - Installed entrypoint: `plex-fuse <mountpoint> -f`; unmount with `fusermount -u <mountpoint>` (or `umount` on macOS).
 - Plex credentials come from `~/.config/plexapi/config.ini` (`[auth] server_baseurl=...`, `server_token=...`); `contrib/plexfuse.sh` documents per-host `PLEXAPI_AUTH_*` overrides.
 - Mount options are passed with `-o`: `cache_path=PATH`, `http_cache`, `listen_events`, `control_path=PATH`, `sentry_dsn=DSN`. They are registered in `src/plexfuse/fs/main.py`.
@@ -20,9 +25,9 @@ Plex FUSE filesystem (`plexfuse`): mounts a Plex Media Server as a read-only FUS
 
 ## Tests
 
-- Tests are plain pytest functions with no pytest config. `pytest` is not in `Pipfile`/`Pipfile.lock`; install it ad hoc with `pipenv run python -m pip install pytest`.
-- CI (`.github/workflows/test.yml`) only runs `pipenv install --deploy`; it never executes pytest. A green test job does not mean tests ran.
-- Tests that need no Plex server: `pipenv run pytest tests/test_RefCountedDict.py tests/test_timeout_lock.py tests/test_chunk_calc.py`.
+- Tests are plain pytest functions with no pytest config. `pytest` is not a declared dependency; install it in the venv with `python -m pip install pytest`.
+- CI (`.github/workflows/test.yml`) only installs dependencies; it never executes pytest. A green test job does not mean tests ran.
+- Tests that need no Plex server: `python -m pytest tests/test_RefCountedDict.py tests/test_timeout_lock.py tests/test_chunk_calc.py`.
 - Tests that need a live Plex server and its fixed media fixtures: `test_chunk_read.py` (hard-coded part key `/library/parts/38908/...`), `test_file_copy.py`, and `test_file_copy_partial.py` (`/library/metadata/1`, file `1.webm`).
 - Do not run `tests/test_socket_control.py` as a normal test: it is a manual control-socket harness that idles for ~1000 seconds and must be interrupted.
 
