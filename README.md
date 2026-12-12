@@ -54,7 +54,12 @@ Currently implemented:
 1. Install [pipx]
 1. Install `plex-fuse`: `pipx install plex-fuse`
 
+If `python-fuse` fails to build from source, prebuilt wheels for some Python
+versions are available from the [0.0.1 release downloads] page. See [#96] for context.
+
 [pipx]: https://pipx.pypa.io/stable/installation
+[0.0.1 release downloads]: https://github.com/glensc/plex-fuse/releases/tag/0.0.1
+[#96]: https://github.com/glensc/plex-fuse/issues/96
 
 ## Usage
 
