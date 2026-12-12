@@ -242,9 +242,8 @@ class PlexApi:
         if total != "*" and end >= int(total):
             raise BadRequest(f"Unexpected Content-Range '{header}': {response.url}")
 
-    def download_part(self, key: str, savepath: Path,
-                      size=None, offset=None, overwrite=False):
-        if overwrite is False and savepath.exists():
+    def download_part(self, key: str, savepath: Path, size=None, offset=None):
+        if savepath.exists():
             return savepath
 
         content = self.request_file(key, size, offset)
