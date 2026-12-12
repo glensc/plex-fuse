@@ -38,6 +38,7 @@ Plex FUSE filesystem (`plexfuse`): mounts a Plex Media Server as a read-only FUS
 - `src/plexfuse/plex/PlexApi.py` wraps `plexapi`, resolves library items, and downloads media with HTTP Range requests. Default chunk size is 16 MiB.
 - Cache layout: `$cache_path/<machineIdentifier>/<CACHE_VERSION>/...`; chunks are named `<stem>-<chunk_size>-<chunk_number><suffix>`. `cache_path` defaults to `./cache` and is overridden by `-o cache_path`.
 - `PlexApi.CACHE_PATH` and `PlexApi.HTTP_CACHE` are class attributes mutated by `PlexFS.fsinit()`; code constructing `PlexApi` shares that global state.
+- `PlexFS.read` failures return negative errno values (`-errno.EIO` after retries are exhausted); `plex_errno` maps other exceptions to a negative errno instead of letting FUSE interpret a positive value as bytes read.
 - `normalize()` (`src/plexfuse/normalize.py`) NFC-normalizes names and replaces `/` with `∕` for display; FUSE paths are normalized with `is_path=True`. Use it when matching VFS names.
 - `getattr`/`readdir` and VFS entries are memoized. PMS changes stay invisible until the control-socket command `reload` (or remount); `status` reports cache info. `listen_events` currently only logs events and does not invalidate caches.
 - Packages are explicitly enumerated in `pyproject.toml`; add any new `plexfuse.*` subpackage to `[tool.setuptools].packages` or it will not be installed.
