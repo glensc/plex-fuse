@@ -20,8 +20,8 @@ class FileCache(UserDict[str, BinaryIO]):
     def open(self, path: str):
         if path not in self:
             self[path] = self._open(path)
-            self.nopen[path] += 1
 
+        self.nopen[path] += 1
         return self[path]
 
     def release(self, path: str):
