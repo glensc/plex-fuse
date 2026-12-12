@@ -108,6 +108,7 @@ class PlexFS(fuse.Fuse):
         for r in it:
             yield fuse.Direntry(r)
 
+    @plex_errno
     @retry(retries=5, delay=1, errno=errno.EIO)
     def read(self, path, size, offset):
         with self.iolock:
