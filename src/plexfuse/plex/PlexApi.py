@@ -252,6 +252,8 @@ class PlexApi:
         with NamedTemporaryFile(dir=savepath.parent, prefix=f"{savepath.stem}.") as handle:
             for chunk in content:
                 handle.write(chunk)
+            handle.flush()
+            os.fsync(handle.fileno())
             os.link(handle.name, savepath)
 
         return savepath

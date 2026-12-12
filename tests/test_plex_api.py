@@ -161,7 +161,6 @@ def test_download_part_returns_existing_file(tmp_path):
     assert session.requests == []
 
 
-@pytest.mark.skip(reason="fails until download_part fsyncs before linking")
 def test_download_part_fsyncs_before_linking(tmp_path, monkeypatch):
     body = b"0123456789abcdef"
     plex = FakePlexApi(FakeSession(ranged_response(body=body)))
