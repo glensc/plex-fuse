@@ -84,6 +84,9 @@ class PlexFS(fuse.Fuse):
         path = normalize(path, is_path=True)
         item = self.vfs[path]
 
+        if not hasattr(item, "link"):
+            return -errno.EINVAL
+
         link = item.link
         if link is None:
             print(f"ERROR: readlink: value for {path} is None")
