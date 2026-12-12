@@ -1,8 +1,6 @@
 import errno
 from pathlib import Path
 
-import pytest
-
 from plexfuse.vfs.ChunkedFile import ChunkedFile
 
 
@@ -48,7 +46,6 @@ def test_read_across_chunks(tmp_path):
     assert cf.read("/movie.webm", 3, 2, max_size=6) == b"de"
 
 
-@pytest.mark.skip(reason="fails until zero-byte chunk reads return EIO")
 def test_empty_chunk_fails_with_eio(tmp_path):
     cf, plex = make_file(tmp_path, b"")
 

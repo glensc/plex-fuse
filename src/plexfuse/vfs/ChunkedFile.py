@@ -36,6 +36,12 @@ class ChunkedFile:
                 fp.seek(chunk_offset)
                 buffer = fp.read(size)
                 read_bytes = len(buffer)
+                # An empty chunk is truncated or stale data. Skipping to
+                # the next chunk would return later bytes at the wrong
+                # offset and an endless run of empty chunks would never
+                # terminate.
+                if read_bytes == 0:
+                    return -errno.EIO
                 size -= read_bytes
                 reads.append(buffer)
 
