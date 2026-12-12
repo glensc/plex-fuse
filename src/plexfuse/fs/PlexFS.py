@@ -108,7 +108,7 @@ class PlexFS(fuse.Fuse):
         for r in it:
             yield fuse.Direntry(r)
 
-    @retry(retries=5, delay=1, fail=errno.EBADF)
+    @retry(retries=5, delay=1, errno=errno.EIO)
     def read(self, path, size, offset):
         with self.iolock:
             entry = self.file_map[path]

@@ -1,12 +1,10 @@
 import errno
 
-import pytest
 from plexapi.exceptions import BadRequest
 
 from plexfuse.fs.retry import retry
 
 
-@pytest.mark.skip(reason="fails until retry returns a negative errno")
 def test_retry_returns_negative_errno_after_exhaustion():
     attempts = []
 
@@ -19,7 +17,6 @@ def test_retry_returns_negative_errno_after_exhaustion():
     assert len(attempts) == 3, "one attempt followed by two retries"
 
 
-@pytest.mark.skip(reason="fails until retry returns a negative errno")
 def test_retry_returns_negative_errno_without_retries():
     attempts = []
 
