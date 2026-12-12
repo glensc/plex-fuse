@@ -94,7 +94,6 @@ def test_request_file_closes_response_when_consumer_stops_early():
     assert response.closed
 
 
-@pytest.mark.skip(reason="fails until request_file validates Content-Range")
 @pytest.mark.parametrize("header", [
     "bytes 16-31/1024",
     "bytes 1-16/1024",
@@ -124,7 +123,6 @@ def test_request_file_accepts_matching_content_range():
     assert list(plex.request_file("/library/parts/1/1.mkv", offset=0, size=16)) == [body]
 
 
-@pytest.mark.skip(reason="fails until Content-Range units are matched case-insensitively")
 def test_request_file_accepts_uppercase_content_range_unit():
     body = b"0123456789abcdef"
     response = FakeResponse(

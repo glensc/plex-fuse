@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import re
 from functools import cached_property
 from os import makedirs
 from pathlib import Path
@@ -190,12 +191,16 @@ class PlexApi:
         url = self.url(key)
         headers = {"X-Plex-Token": self.token}
         accepted_status = (200, 201, 204)
+        requested_range = None
         # https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Range
         if offset is not None:
             if size is not None:
-                headers["Range"] = f"bytes={offset}-{offset + size - 1}"
+                end = offset + size - 1
+                headers["Range"] = f"bytes={offset}-{end}"
+                requested_range = (offset, end)
             else:
                 headers["Range"] = f"bytes={offset}-"
+                requested_range = (offset, None)
             accepted_status = (206,)
         elif size is not None:
             raise BadRequest("size not supported without offset")
@@ -207,9 +212,35 @@ class PlexApi:
                     raise NotFound(response.url)
                 raise BadRequest(f"({response.status_code}): {response.url}")
 
+            self._validate_content_range(response, requested_range)
+
             yield from response.iter_content(chunk_size=self.CHUNK_SIZE)
         finally:
             response.close()
+
+    @staticmethod
+    def _validate_content_range(response, requested_range):
+        if requested_range is None:
+            return
+
+        header = response.headers.get("Content-Range")
+        if header is None:
+            return
+
+        match = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+|\*)", header.strip(), re.IGNORECASE)
+        if match is None:
+            raise BadRequest(f"Invalid Content-Range '{header}': {response.url}")
+
+        start, end = int(match.group(1)), int(match.group(2))
+        expected_start, expected_end = requested_range
+        if start != expected_start or end < start:
+            raise BadRequest(f"Unexpected Content-Range '{header}': {response.url}")
+        if expected_end is not None and end > expected_end:
+            raise BadRequest(f"Unexpected Content-Range '{header}': {response.url}")
+
+        total = match.group(3)
+        if total != "*" and end >= int(total):
+            raise BadRequest(f"Unexpected Content-Range '{header}': {response.url}")
 
     def download_part(self, key: str, savepath: Path,
                       size=None, offset=None, overwrite=False):
