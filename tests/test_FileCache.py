@@ -1,9 +1,6 @@
-import pytest
-
 from plexfuse.cache.FileCache import FileCache
 
 
-@pytest.mark.skip(reason="fails until FileCache counts every cached open")
 def test_cached_fh_overlapping_opens(tmp_path):
     path = tmp_path / "chunk"
     path.write_bytes(b"0123456789")
