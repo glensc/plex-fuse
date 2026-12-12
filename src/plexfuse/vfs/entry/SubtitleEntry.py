@@ -29,7 +29,7 @@ class SubtitleEntry(AttrEntry):
         try:
             stream = self.playable.subtitles[self.name]
         except KeyError:
-            return None
+            raise FileNotFoundError(f"Subtitle not found: {self.name}")
 
         cache_path = self.plex.cache_path(stream.key)
         if not cache_path.exists():
@@ -38,6 +38,7 @@ class SubtitleEntry(AttrEntry):
                 self.plex.download_part(stream.key, cache_path)
             except NotFound as e:
                 print(f"ERROR: Subtitle not found: {e}")
+                raise FileNotFoundError(f"Subtitle not found: {self.name}") from e
 
         return cache_path
 
