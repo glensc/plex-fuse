@@ -1,9 +1,14 @@
+[build-system]
+requires = ["setuptools>=77.0.0"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "plex-fuse"
 dynamic = ["version"]
 
 description = "Plex FUSE Filesystem - Mount Remote Plex Media Server contents as local filesystem"
-license = { file = "LICENSE" }
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
 readme = "README.md"
 keywords = ["fuse", "filesystem", "fs", "plex", "fuse-filesystem", "user-space"]
 authors = [
@@ -29,8 +34,6 @@ classifiers = [
     "Intended Audience :: End Users/Desktop",
     "Topic :: System :: Filesystems",
     "Topic :: Multimedia :: Video :: Display",
-    # Pick your license as you wish (see also "license" above)
-    "License :: OSI Approved :: BSD License",
     # Specify the Python versions you support here.
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
