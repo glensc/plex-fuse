@@ -77,6 +77,8 @@ class PlexVFS(UserDict):
                 playable = self.plex.show_episode(*pe[1:-1])
             else:
                 raise KeyError(pe)
+            if playable is None:
+                raise KeyError(pe)
             return SubtitleEntry(playable, name=pe[-1], plex=self.plex)
         elif pc == 4 and pe[0] == "show":
             episodes = self.plex.season_episodes(*pe[1:])
