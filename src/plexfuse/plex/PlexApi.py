@@ -201,12 +201,15 @@ class PlexApi:
             raise BadRequest("size not supported without offset")
 
         response = self.session.get(url, headers=headers, stream=True, timeout=self.PLEX_READ_TIMEOUT)
-        if response.status_code not in accepted_status:
-            if response.status_code == 404:
-                raise NotFound(response.url)
-            raise BadRequest(f"({response.status_code}): {response.url}")
+        try:
+            if response.status_code not in accepted_status:
+                if response.status_code == 404:
+                    raise NotFound(response.url)
+                raise BadRequest(f"({response.status_code}): {response.url}")
 
-        yield from response.iter_content(chunk_size=self.CHUNK_SIZE)
+            yield from response.iter_content(chunk_size=self.CHUNK_SIZE)
+        finally:
+            response.close()
 
     def download_part(self, key: str, savepath: Path,
                       size=None, offset=None, overwrite=False):

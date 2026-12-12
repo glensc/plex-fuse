@@ -65,7 +65,6 @@ def ranged_response(body=b"0123456789abcdef", start=0, end=None, total=1024,
     )
 
 
-@pytest.mark.skip(reason="fails until request_file always closes the response")
 @pytest.mark.parametrize("status_code, error", [
     (404, NotFound),
     (500, BadRequest),
@@ -80,7 +79,6 @@ def test_request_file_closes_response_on_http_error(status_code, error):
     assert response.closed
 
 
-@pytest.mark.skip(reason="fails until request_file always closes the response")
 def test_request_file_closes_response_when_consumer_stops_early():
     response = FakeResponse(
         status_code=206,
