@@ -56,7 +56,6 @@ def test_empty_chunk_fails_with_eio(tmp_path):
     assert plex.downloads == 1
 
 
-@pytest.mark.skip(reason="fails until a missing max_size returns EIO")
 def test_missing_max_size_fails_with_eio(tmp_path):
     cf, plex = make_file(tmp_path, b"abcd")
 

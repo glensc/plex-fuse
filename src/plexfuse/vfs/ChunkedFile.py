@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import errno
 from typing import TYPE_CHECKING
 
 from plexfuse.cache.FileCache import FileCache
@@ -16,7 +17,12 @@ class ChunkedFile:
         self.chunk_size = plex.CHUNK_SIZE
         self.files = FileCache()
 
-    def read(self, path: str, offset: int, size: int, max_size: int):
+    def read(self, path: str, offset: int, size: int, max_size: int | None):
+        # A part that no longer exists has no known size, so the read
+        # cannot be bounded and must fail instead of guessing a length
+        if max_size is None:
+            return -errno.EIO
+
         # To avoid reading beyond end of file, adjusting size
         size = min(size, max_size - offset)
         chunk_number = self.chunk_number(offset)
