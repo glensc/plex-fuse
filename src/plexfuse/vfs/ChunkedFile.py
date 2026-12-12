@@ -30,6 +30,11 @@ class ChunkedFile:
 
         reads = []
         while size > 0:
+            # A chunk based at or past the end of the file cannot hold
+            # the bytes that are still missing
+            if self.base_offset(chunk_number) >= max_size:
+                return -errno.EIO
+
             cache_path = self.cache_path(path, chunk_number)
 
             with self.files.cached_fh(cache_path) as fp:

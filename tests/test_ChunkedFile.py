@@ -32,6 +32,14 @@ def make_file(tmp_path, data: bytes):
     return ChunkedFile(plex), plex
 
 
+def write_chunk(cf, path: str, chunk_number: int, data: bytes):
+    file = cf.plex.cache_path(path)
+    filename = f"{file.stem}-{cf.chunk_size}-{chunk_number}{file.suffix}"
+    chunk_path = file.parent / filename
+    chunk_path.parent.mkdir(parents=True, exist_ok=True)
+    chunk_path.write_bytes(data)
+
+
 def test_short_last_chunk(tmp_path):
     cf, plex = make_file(tmp_path, b"abcdef")
 
@@ -65,4 +73,14 @@ def test_read_at_or_past_max_size_returns_empty(tmp_path):
 
     assert cf.read("/movie.webm", 6, 4, max_size=6) == b""
     assert cf.read("/movie.webm", 10, 4, max_size=6) == b""
+    assert plex.downloads == 0
+
+
+def test_chunk_starting_past_max_size_fails_with_eio(tmp_path):
+    cf, plex = make_file(tmp_path, b"")
+    # A truncated final chunk followed by a stale chunk beyond the file
+    write_chunk(cf, "/movie.webm", 0, b"abc")
+    write_chunk(cf, "/movie.webm", 1, b"e")
+
+    assert cf.read("/movie.webm", 0, 4, max_size=4) == -errno.EIO
     assert plex.downloads == 0
