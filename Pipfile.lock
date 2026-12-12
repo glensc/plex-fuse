@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "97aca8a90ade822b439677ecc24965e0d1697e15d63e919c2992a48fa8199479"
+            "sha256": "7a3dc6aef456599e85215cd83cacbbd40c61b66ae56eed327fff177fe4eb05e3"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -38,7 +38,6 @@
                 "sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
                 "sha256:af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e"
             ],
-            "index": "pypi",
             "markers": "python_version >= '3.7'",
             "version": "==2026.11.20"
         },
@@ -289,12 +288,12 @@
         },
         "sentry-sdk": {
             "hashes": [
-                "sha256:0bcfa6928ea5adbb89591858b514d27adac27c7a3cccc31b20ed10e0b09eda9e",
-                "sha256:4a2ab97b16e4693c325ab361c7bbbb346dbc7d0bc0150922d795a25bac8d5280"
+                "sha256:28d9a54cfd3a278618ebb883c1eb93957505f0688d4c15c8ffc9c56ec3bc7c19",
+                "sha256:373f0a15aec8faccfac73bc5e2936224b3ed0802d4316065d418ff3898b9a2da"
             ],
             "index": "pypi",
-            "markers": "python_version >= '3.6'",
-            "version": "==2.73.0"
+            "markers": "python_version >= '3.7'",
+            "version": "==3.0.2"
         },
         "six": {
             "hashes": [
