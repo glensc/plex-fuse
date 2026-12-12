@@ -93,20 +93,30 @@ class PlexApi:
         show: Show = self.library_item(library, title)
         if not show:
             return None
-        result = [season for season in self.all_seasons(library)
+        seasons = self.all_seasons(library)
+        if seasons is None:
+            return None
+        result = [season for season in seasons
                   if season.item.parentRatingKey == show.item.ratingKey]
         result.append(".plexmatch")
         return result
 
     def season_episodes(self, library: str, show_title: str, season_name: str):
+        seasons = self.show_seasons(library, show_title)
+        if seasons is None:
+            return None
         try:
             rating_key = [m.item.ratingKey
-                          for m in self.show_seasons(library, show_title)
+                          for m in seasons
                           if m.title == season_name][0]
         except IndexError:
             return None
 
-        return [m for m in self.all_episodes(library) if m.item.parentRatingKey == rating_key]
+        episodes = self.all_episodes(library)
+        if episodes is None:
+            return None
+
+        return [m for m in episodes if m.item.parentRatingKey == rating_key]
 
     def movie_files(self, library: str, title: str):
         movie = self.library_item(library, title)
@@ -152,6 +162,8 @@ class PlexApi:
             return None
 
         episodes = self.season_episodes(library, show_title, season_name)
+        if episodes is None:
+            return None
         try:
             return [episode for episode in episodes if episode.title == episode_title][0]
         except IndexError:
