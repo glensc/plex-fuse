@@ -79,9 +79,9 @@ class Playable:
                     continue
                 language = s.languageCode or s.languageTag
                 if basename:
-                    title = f"{basename}.{language}.{s.codec}"
+                    title = normalize(f"{basename}.{language}.{s.codec}")
                 else:
-                    title = f"{s.language} ({language}).{s.codec}"
+                    title = normalize(f"{s.language} ({language}).{s.codec}")
                 yield title, s
 
         return dict(inner())
@@ -94,6 +94,6 @@ class Playable:
                 # Remove directory part (Windows server on Unix)
                 # We need to handle Windows and Unix differences,
                 # hence the PureWindowsPath class
-                yield PureWindowsPath(part.file).name, part
+                yield normalize(PureWindowsPath(part.file).name), part
 
         return dict(inner())
