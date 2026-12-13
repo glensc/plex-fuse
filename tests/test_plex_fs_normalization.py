@@ -4,8 +4,6 @@ import sys
 import unicodedata
 from unittest.mock import MagicMock
 
-import pytest
-
 
 # Define mock classes for fuse so Stat and Fuse inherit properly without metaclass conflicts
 class MockStat(dict):
@@ -21,7 +19,6 @@ sys.modules['fuse'] = MagicMock(Stat=MockStat, Fuse=MockFuse)
 from plexfuse.fs.PlexFS import PlexFS  # noqa: E402
 
 
-@pytest.mark.skip(reason="fails until read and release normalize paths for NFD request resolution")
 def test_plex_fs_normalization_open_read_release(monkeypatch):
     fs = PlexFS()
     # Mock vfs and plex
