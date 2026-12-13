@@ -29,7 +29,7 @@ def plex_errno(f):
             print(f"ERROR: Plex: {f.__module__}.{f.__name__}({args[1:]}, {kwargs}): {e}")
             capture_exception(e)
             return -errno.ENETUNREACH
-        except FileNotFoundError as e:
+        except FileNotFoundError:
             return -errno.ENOENT
         except KeyError as e:
             print(f"ERROR: Plex: {f.__module__}.{f.__name__}: Unsupported path: {e}")
