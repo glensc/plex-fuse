@@ -6,7 +6,22 @@ from plexfuse.vfs.entry.FileEntry import FileEntry
 
 
 class DummyItem:
-    pass
+    def reload(self, checkFiles=False):
+        pass
+
+    def iterParts(self):
+        return [DummyPart()]
+
+
+class DummyPart:
+    key = "/file"
+    size = 0
+    exists = True
+
+
+class DummyPlayable:
+    item = DummyItem()
+    timestamps = {}
 
 
 class DummyVFS:
@@ -14,7 +29,7 @@ class DummyVFS:
         if path == "/dir":
             return DirEntry({})
         if path == "/file":
-            return FileEntry(None, None)
+            return FileEntry(DummyPart(), DummyPlayable(), None)
         raise KeyError(path)
 
 
