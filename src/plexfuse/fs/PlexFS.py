@@ -128,6 +128,7 @@ class PlexFS(fuse.Fuse):
 
     @plex_errno
     def open(self, path, flags):
+        path = normalize(path, is_path=True)
         with self.iolock:
             entry = self.vfs[path]
 
