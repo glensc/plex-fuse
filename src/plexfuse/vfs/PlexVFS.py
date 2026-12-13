@@ -50,7 +50,7 @@ class PlexVFS(UserDict):
 
         if pc == 1 and pe[0] in self["/"]:
             return DirEntry(list(self.plex.sections_by_type(pe[0])))
-        elif pc == 2:
+        elif pc == 2 and pe[0] in self["/"]:
             entries = self.plex.library_items(pe[1])
             if entries is None:
                 raise KeyError(pe)
