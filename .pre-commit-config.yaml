@@ -3,7 +3,7 @@
 # To update dependencies here, run 'pre-commit autoupdate'
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.5.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -21,7 +21,7 @@ repos:
       - id: mixed-line-ending
 
   - repo: https://github.com/pycqa/isort
-    rev: 5.13.1
+    rev: 10.0.0b3
     hooks:
       - id: isort
         name: isort (Python)
@@ -32,17 +32,17 @@ repos:
       - id: rm-unneeded-f-str
 
   - repo: https://github.com/pycqa/flake8
-    rev: 6.1.0
+    rev: 7.5.0
     hooks:
       - id: flake8
 
   - repo: https://github.com/ikamensh/flynt/
-    rev: "1.0.1"
+    rev: "1.0.6"
     hooks:
       - id: flynt
 
   - repo: https://github.com/asottile/pyupgrade
-    rev: v3.15.0
+    rev: v3.22.0
     hooks:
       - id: pyupgrade
         args:
