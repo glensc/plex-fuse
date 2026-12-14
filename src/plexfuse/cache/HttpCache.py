@@ -21,9 +21,9 @@ class HttpCache:
         CACHE_1d = timedelta(days=1)
 
         return {
-            "*/library/sections/*/all?includeGuids=1": CACHE_1d,
             "*/library/sections/*/all?includeGuids=1&type=3": CACHE_1h,
             "*/library/sections/*/all?includeGuids=1&type=4": CACHE_1h,
+            "*/library/sections/*/all?includeGuids=1": CACHE_1d,
             # Item details
             "*/library/metadata/*?checkFiles=1*": CACHE_1d,
             # Some reload
