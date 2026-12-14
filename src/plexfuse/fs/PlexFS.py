@@ -114,12 +114,14 @@ class PlexFS(fuse.Fuse):
     @plex_errno
     @retry(retries=5, delay=1, errno=errno.EIO)
     def read(self, path, size, offset):
+        path = normalize(path, is_path=True)
         with self.iolock:
             entry = self.file_map[path]
 
             return entry.read(offset, size)
 
     def release(self, path, flags):
+        path = normalize(path, is_path=True)
         with self.iolock:
             try:
                 del self.file_map[path]
@@ -131,6 +133,7 @@ class PlexFS(fuse.Fuse):
 
     @plex_errno
     def open(self, path, flags):
+        path = normalize(path, is_path=True)
         with self.iolock:
             entry = self.vfs[path]
 
