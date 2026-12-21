@@ -254,12 +254,12 @@
         },
         "platformdirs": {
             "hashes": [
-                "sha256:0240841bd188c9faa801d410c660650f3996f9e88c630ac94a3e7d9649f0b630",
-                "sha256:37a065fca59e22cfaa8774a1782e1583323c7675f6c2561f69a015d6669f6251"
+                "sha256:95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef",
+                "sha256:b1e850499b77dd0c1d949a34c72f54efa964c59e66eb94bcc9ea05ceeb33dc18"
             ],
             "index": "pypi",
             "markers": "python_version >= '3.11'",
-            "version": "==4.15.1"
+            "version": "==4.16.0"
         },
         "plexapi": {
             "hashes": [
