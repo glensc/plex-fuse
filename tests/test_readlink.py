@@ -1,5 +1,4 @@
 import errno
-import pytest
 from plexfuse.fs.PlexFS import PlexFS
 from plexfuse.vfs.entry.DirEntry import DirEntry
 from plexfuse.vfs.entry.FileEntry import FileEntry
