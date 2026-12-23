@@ -21,7 +21,7 @@ Plex FUSE filesystem (`plexfuse`): mounts a Plex Media Server as a read-only FUS
 - Installed entrypoint: `plex-fuse <mountpoint> -f`; unmount with `fusermount -u <mountpoint>` (or `umount` on macOS).
 - Plex credentials come from `~/.config/plexapi/config.ini` (`[auth] server_baseurl=...`, `server_token=...`); `contrib/plexfuse.sh` documents per-host `PLEXAPI_AUTH_*` overrides.
 - Mount options are passed with `-o`: `cache_path=PATH`, `http_cache`, `listen_events`, `control_path=PATH`, `sentry_dsn=DSN`. They are registered in `src/plexfuse/fs/main.py`.
-- Lint hooks are defined in `.pre-commit-config.yaml` (isort, flake8, flynt, pyupgrade, whitespace/EOF checks): `pre-commit run --all-files` if pre-commit is installed. The checked-in baseline already trips flake8 E501 (79-char default), so do not reformat unrelated lines just to clear it.
+- CI runs linting with Ruff (`.github/workflows/lint.yml`). Local hooks are also defined in `.pre-commit-config.yaml` (isort, flake8, flynt, pyupgrade, whitespace/EOF checks). Note that the checked-in baseline trips flake8 E501 (79-char default), so do not reformat unrelated lines just to clear it.
 
 ## Tests
 
