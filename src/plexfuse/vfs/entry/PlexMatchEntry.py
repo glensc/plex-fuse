@@ -41,7 +41,7 @@ class PlexMatchEntry(AttrEntry):
 
     @cached_property
     def size(self):
-        return len(self.content)
+        return len(self.content.encode("utf-8"))
 
     def __len__(self):
         return self.size
