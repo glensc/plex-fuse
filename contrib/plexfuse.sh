@@ -23,7 +23,7 @@ die() {
 
 has_prog() {
   local prog="$1" out
-  out=$(type mountpoint 2>/dev/null)
+  out=$(type "$prog" 2>/dev/null)
   test -n "$out"
 }
 
