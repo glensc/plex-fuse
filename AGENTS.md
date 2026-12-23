@@ -27,7 +27,8 @@ Plex FUSE filesystem (`plexfuse`): mounts a Plex Media Server as a read-only FUS
 
 - Tests are plain pytest functions with no pytest config. `pytest` is not a declared dependency; install it in the venv with `python -m pip install pytest`.
 - CI (`.github/workflows/test.yml`) only installs dependencies; it never executes pytest. A green test job does not mean tests ran.
-- Tests that need no Plex server: `python -m pytest tests/test_RefCountedDict.py tests/test_timeout_lock.py tests/test_chunk_calc.py`.
+- Run offline unit tests by ignoring server-dependent and manual harness tests:
+  `python -m pytest tests --ignore=tests/test_chunk_read.py --ignore=tests/test_file_copy.py --ignore=tests/test_file_copy_partial.py --ignore=tests/test_socket_control.py`.
 - Tests that need a live Plex server and its fixed media fixtures: `test_chunk_read.py` (hard-coded part key `/library/parts/38908/...`), `test_file_copy.py`, and `test_file_copy_partial.py` (`/library/metadata/1`, file `1.webm`).
 - Do not run `tests/test_socket_control.py` as a normal test: it is a manual control-socket harness that idles for ~1000 seconds and must be interrupted.
 
