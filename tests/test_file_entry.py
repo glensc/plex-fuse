@@ -45,10 +45,7 @@ def test_incomplete_metadata_reloads_once_and_matches_key(exists, size):
     playable.item.reload.assert_called_once_with(checkFiles=True)
 
 
-@pytest.mark.parametrize("key, exists", [
-    pytest.param("other", True, marks=pytest.mark.skip(reason="missing key raises StopIteration")),
-    ("target", False),
-])
+@pytest.mark.parametrize("key, exists", [("other", True), ("target", False)])
 def test_part_missing_after_reload(key, exists):
     part = SimpleNamespace(key="target", exists=None, size=42)
     playable = fake_playable(SimpleNamespace(key=key, exists=exists, size=42))
