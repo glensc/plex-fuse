@@ -73,6 +73,5 @@ def test_readdir_empty_directory(fs):
     assert fs.readdir("/show/TV/Café/Season 1", 0) == [".", ".."]
 
 
-@pytest.mark.skip(reason="readdir looks up decomposed paths verbatim")
 def test_readdir_normalizes_nfd_path(fs):
     assert fs.readdir("/show/TV/Cafe\u0301", 0) == [".", "..", "Season 1"]

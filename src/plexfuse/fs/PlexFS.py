@@ -97,6 +97,7 @@ class PlexFS(fuse.Fuse):
     @cache
     @plex_errno
     def readdir(self, path: str, offset: int):
+        path = normalize(path, is_path=True)
         return list(self._readdir(path))
 
     def _readdir(self, path: str):
