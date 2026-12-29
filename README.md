@@ -69,6 +69,18 @@ versions are available from the [0.0.1 release downloads] page. See [#96] for co
 1. Access the `plex-server` directory from another terminal
 1. `umount` or `fusermount -u` the directory to remove the `plex-server` mount
 
+### HTTP cache
+
+Mount with `-o http_cache` to cache Plex API responses on disk. Season and
+episode listings expire after one hour. General library listings and item
+metadata expire after one day. The HTTP cache skips media parts and streams.
+
+The control socket's `reload` command clears in-memory filesystem caches but
+leaves the on-disk HTTP cache intact. Listing a directory before its HTTP
+response expires can put stale entries back in memory. HTTP expiry alone
+won't refresh those entries. Wait for the response to expire, then run
+`reload` again.
+
 ## Plex Config
 
 Create Plex [configuration] file:
