@@ -56,7 +56,6 @@ def fs(monkeypatch):
     return filesystem
 
 
-@pytest.mark.skip(reason="readdir accepts missing directories")
 @pytest.mark.parametrize("path", [
     "/missing",
     "/show/missing",

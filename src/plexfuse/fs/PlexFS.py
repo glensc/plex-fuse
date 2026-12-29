@@ -95,18 +95,14 @@ class PlexFS(fuse.Fuse):
         return link
 
     @cache
+    @plex_errno
     def readdir(self, path: str, offset: int):
         return list(self._readdir(path))
 
     def _readdir(self, path: str):
+        it = self.vfs[path]
         for r in [".", ".."]:
             yield fuse.Direntry(r)
-
-        try:
-            it = self.vfs[path]
-        except KeyError as e:
-            print(f"ERROR: readdir({path}): {e}")
-            return
 
         for r in it:
             yield fuse.Direntry(r)
