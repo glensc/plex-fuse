@@ -12,7 +12,6 @@ def fake_playable(*parts):
     return SimpleNamespace(item=item)
 
 
-@pytest.mark.skip(reason="known parts trigger redundant reloads")
 @pytest.mark.parametrize("size", [0, 42])
 def test_known_size_skips_reload(size):
     part = SimpleNamespace(key="target", exists=True, size=size)
@@ -22,7 +21,6 @@ def test_known_size_skips_reload(size):
     playable.item.reload.assert_not_called()
 
 
-@pytest.mark.skip(reason="missing parts trigger redundant reloads")
 @pytest.mark.parametrize("size", [None, 42])
 def test_missing_part_skips_reload(size):
     part = SimpleNamespace(key="target", exists=False, size=size)

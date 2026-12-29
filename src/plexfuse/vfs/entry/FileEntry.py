@@ -27,6 +27,11 @@ class FileEntry(AttrEntry):
 
     @staticmethod
     def get_size(playable: Playable, part: MediaPart):
+        if part.exists is False:
+            raise FileNotFoundError(f"Part does not exist: {part.key}")
+        if part.exists is True and part.size is not None:
+            return part.size
+
         key = part.key
         playable.item.reload(checkFiles=True)
         refreshed = next((p for p in playable.item.iterParts() if p.key == key), None)
