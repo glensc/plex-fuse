@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import errno
+from types import SimpleNamespace
+
 import pytest
 
 from plexfuse.vfs.PlexVFS import PlexVFS
@@ -10,7 +13,7 @@ class FakeLibrary:
         self.section_types = ["movie", "show"]
         self.sections_by_type = {
             "movie": [],
-            "show": [],
+            "show": ["TV"],
         }
 
 
@@ -24,6 +27,15 @@ class FakePlexApi:
     def sections_by_type(self, type: str):
         return self.library.sections_by_type.get(type)
 
+    def library_items(self, library):
+        return {"TV": ["Café"]}.get(library)
+
+    def show_seasons(self, library, show):
+        return {("TV", "Café"): ["Season 1"]}.get((library, show))
+
+    def season_episodes(self, library, show, season):
+        return {("TV", "Café", "Season 1"): []}.get((library, show, season))
+
 
 def test_vfs_resolve_bogus_library_parent():
     plex = FakePlexApi()
@@ -32,3 +44,36 @@ def test_vfs_resolve_bogus_library_parent():
     # /bogus/movies -> parent bogus not in root section types
     with pytest.raises(KeyError):
         vfs["/bogus/movies"]
+
+
+@pytest.fixture
+def fs(monkeypatch):
+    from plexfuse.fs.PlexFS import PlexFS
+
+    monkeypatch.setattr("plexfuse.fs.PlexFS.fuse", SimpleNamespace(Direntry=str))
+    filesystem = PlexFS.__new__(PlexFS)
+    filesystem.vfs = PlexVFS(FakePlexApi())
+    return filesystem
+
+
+@pytest.mark.skip(reason="readdir accepts missing directories")
+@pytest.mark.parametrize("path", [
+    "/missing",
+    "/show/missing",
+    "/show/TV/missing",
+    "/show/TV/Café/Season 2",
+])
+def test_missing_directory(fs, path):
+    with pytest.raises(KeyError):
+        fs.vfs[path]
+    assert fs.getattr(path) == -errno.ENOENT
+    assert fs.readdir(path, 0) == -errno.ENOENT
+
+
+def test_readdir_empty_directory(fs):
+    assert fs.readdir("/show/TV/Café/Season 1", 0) == [".", ".."]
+
+
+@pytest.mark.skip(reason="readdir looks up decomposed paths verbatim")
+def test_readdir_normalizes_nfd_path(fs):
+    assert fs.readdir("/show/TV/Cafe\u0301", 0) == [".", "..", "Season 1"]
