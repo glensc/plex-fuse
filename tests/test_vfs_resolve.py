@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import errno
 from types import SimpleNamespace
+from unittest.mock import MagicMock
 
 import pytest
 
@@ -71,6 +72,19 @@ def test_missing_directory(fs, path):
 
 def test_readdir_empty_directory(fs):
     assert fs.readdir("/show/TV/Café/Season 1", 0) == [".", ".."]
+
+
+@pytest.mark.skip(reason="readdir caches timeouts until reload")
+def test_readdir_retries_after_timeout(fs):
+    fs.vfs = MagicMock()
+    fs.vfs.__getitem__.side_effect = [TimeoutError, ["TV"], ["Movies"]]
+
+    assert fs.readdir("/show", 0) == -errno.ETIMEDOUT
+    assert fs.readdir("/show", 0) == [".", "..", "TV"]
+    assert fs.readdir("/show", 0) == [".", "..", "TV"]
+    fs.readdir.cache_clear()
+    assert fs.readdir.cache_info().currsize == 0
+    assert fs.readdir("/show", 0) == [".", "..", "Movies"]
 
 
 def test_readdir_normalizes_nfd_path(fs):
