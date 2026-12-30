@@ -74,7 +74,6 @@ def test_readdir_empty_directory(fs):
     assert fs.readdir("/show/TV/Café/Season 1", 0) == [".", ".."]
 
 
-@pytest.mark.skip(reason="readdir caches timeouts until reload")
 def test_readdir_retries_after_timeout(fs):
     fs.vfs = MagicMock()
     fs.vfs.__getitem__.side_effect = [TimeoutError, ["TV"], ["Movies"]]
