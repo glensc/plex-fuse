@@ -94,19 +94,20 @@ class PlexFS(fuse.Fuse):
 
         return link
 
+    @plex_errno
     @cache
     def readdir(self, path: str, offset: int):
+        path = normalize(path, is_path=True)
         return list(self._readdir(path))
 
+    # CacheControl discovers these hooks on the outer wrapper.
+    readdir.cache_clear = readdir.__wrapped__.cache_clear
+    readdir.cache_info = readdir.__wrapped__.cache_info
+
     def _readdir(self, path: str):
+        it = self.vfs[path]
         for r in [".", ".."]:
             yield fuse.Direntry(r)
-
-        try:
-            it = self.vfs[path]
-        except KeyError as e:
-            print(f"ERROR: readdir({path}): {e}")
-            return
 
         for r in it:
             yield fuse.Direntry(r)
