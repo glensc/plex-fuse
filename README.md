@@ -75,7 +75,28 @@ Mount with `-o http_cache` to cache Plex API responses on disk. Season and
 episode listings expire after one hour. General library listings and item
 metadata expire after one day. The HTTP cache skips media parts and streams.
 
-The control socket's `reload` command clears in-memory filesystem caches but
+To enable the control socket too, set `control_path` to an unused path
+outside the mount. For example, mount `plex-server` with both options:
+
+```sh
+plex-fuse plex-server -f -o "http_cache,control_path=$HOME/.plex-fuse.sock"
+```
+
+From another terminal, send `reload` to the Unix socket:
+
+```sh
+python3 - <<'PY'
+import socket
+from pathlib import Path
+
+with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
+    client.connect(str(Path.home() / ".plex-fuse.sock"))
+    client.sendall(b"reload\n")
+    print(client.makefile().read(), end="")
+PY
+```
+
+`reload` clears in-memory filesystem caches but
 leaves the on-disk HTTP cache intact. Listing a directory before its HTTP
 response expires can put stale entries back in memory. HTTP expiry alone
 won't refresh those entries. Wait for the response to expire, then run
