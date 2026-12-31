@@ -30,7 +30,7 @@ Currently implemented:
 - [x] Support timestamps for Movies
 - [x] Support .plexmatch for Show directories
 - [x] Add movie timestamps to .plexmatch files
-- [ ] Add timestamps to directories
+- [x] Add timestamps to directories
 - [x] Add subtitle files for Movies
 - [x] Add subtitle files for Episodes
 - [x] Cache PlexAPI requests using requests-cache (`-o http_cache`)
